@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hendri & Junita | Wedding</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf3f2;color:#765b58;font-family:Georgia,serif;text-align:center}
+button,select{font:inherit}
+.hero{min-height:100vh;padding:65px 22px 45px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#f8e9e9dd,#fff8f0ee),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover}
+.eyebrow{letter-spacing:4px;font-size:11px;color:#a17c65}
+h1{font-size:clamp(44px,12vw,72px);font-weight:normal;font-style:italic;margin:22px 0;color:#9b746d}
+.date{letter-spacing:4px;color:#a7855d}
+button,.btn{border:1px solid #b99a75;background:#b99a75;color:white;padding:13px 23px;border-radius:30px;cursor:pointer;text-decoration:none;display:inline-block;margin:8px}
+section{padding:65px 22px;max-width:720px;margin:auto}
+h2{font-size:30px;font-weight:normal;font-style:italic;color:#a27b70}
+.line{width:65px;height:1px;background:#c6a77f;margin:20px auto}
+p{line-height:1.8}
+.card{background:#fffaf7;border:1px solid #ead8cb;border-radius:18px;padding:25px;margin:18px 0}
+.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.count div{background:#fffaf7;border:1px solid #ead8cb;padding:15px 10px;min-width:65px;border-radius:12px}
+.count strong{display:block;font-size:27px;color:#a27b70}
+.count small{font-size:10px;letter-spacing:1px}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #dfcabe;border-radius:9px;background:white;color:#765b58}
+footer{padding:45px 15px;background:#f2e2df;color:#98766c}
+#invitation{position:fixed;inset:0;background:#f7e9e7;z-index:5;display:flex;align-items:center;justify-content:center;padding:25px}
+#invitation .card{max-width:380px;width:100%;padding:35px 20px}
+</style>
+</head>
+<body>
+
+<div id="invitation">
+ <div class="card">
+  <div class="eyebrow">THE WEDDING OF</div>
+  <h1>Hendri & Junita</h1>
+  <p>26 February 2027<br>Batam, Indonesia</p>
+  <div class="line"></div>
+  <p>Dengan penuh cinta, kami mengundang Anda.</p>
+  <p><i>With love, we invite you to celebrate our day.</i></p>
+  <p>Dengan爱与祝福，诚邀您参加我们的婚礼。</p>
+  <button onclick="openInvite()">Buka Undangan ♥</button>
+ </div>
+</div>
+
+<header class="hero">
+ <div class="eyebrow">WE ARE GETTING MARRIED</div>
+ <h1>Junita <br>& <br> Hendri</h1>
+ <div class="date">26 · 02 · 2027</div>
+ <p>Two hearts, one beautiful journey.</p>
+ <button onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})">Explore Invitation</button>
+ <button onclick="toggleMusic()" id="musicBtn">♫ Play Music</button>
+</header>
+
+<section>
+ <div class="eyebrow">SAVE THE DATE</div>
+ <h2 id="countTitle">Counting Down to Our Day</h2>
+ <div class="line"></div>
+ <div class="count" id="countdown">
+  <div><strong id="days">0</strong><small>DAYS</small></div>
+  <div><strong id="hours">0</strong><small>HOURS</small></div>
+  <div><strong id="minutes">0</strong><small>MINUTES</small></div>
+  <div><strong id="seconds">0</strong><small>SECONDS</small></div>
+ </div>
+</section>
+
+<section>
+ <div class="eyebrow">OUR SPECIAL DAY</div>
+ <h2 id="eventTitle">Wedding Details</h2>
+ <div class="card">
+  <h3>♥ Wedding Ceremony ♥</h3>
+  <p>26 February 2027</p>
+  <p>Venue and time to be announced</p>
+  <p>Batam, Indonesia</p>
+ </div>
+</section>
+
+<section>
+ <div class="eyebrow">WITH LOVE</div>
+ <h2>Our Love Story</h2>
+ <div class="line"></div>
+ <p id="story">Every love story is beautiful, but ours is our favourite. We look forward to beginning our next chapter together.</p>
+ <p>♥ Junita & Hendri ♥</p>
+</section>
+
+<section>
+ <div class="eyebrow">KINDLY RESPOND</div>
+ <h2>RSVP</h2>
+ <div class="card">
+  <p id="rsvpText">We would be delighted to know if you can join us.</p>
+  <form onsubmit="sendRSVP(event)">
+   <input id="guestName" placeholder="Your name / Nama Anda" required>
+   <input id="guestCount" type="number" min="1" max="10" placeholder="Number of guests / Jumlah tamu" required>
+   <select id="attendance">
+    <option value="Yes">Joyfully accepts / Akan hadir</option>
+    <option value="No">Regretfully declines / Tidak dapat hadir</option>
+   </select>
+   <textarea id="message" placeholder="Your wishes / Ucapan dan doa"></textarea>
+   <button type="submit">Send RSVP</button>
+  </form>
+  <small>RSVP connection will be activated after Google Forms setup.</small>
+ </div>
+</section>
+
+<section>
+ <div class="eyebrow">THREE LANGUAGES</div>
+ <h2>Choose Your Language</h2>
+ <select id="language" onchange="changeLanguage()">
+  <option value="id">Bahasa Indonesia</option>
+  <option value="en">English</option>
+  <option value="zh">中文 Mandarin</option>
+ </select>
+</section>
+
+<footer>
+ <h2>Junita & Hendri</h2>
+ <p>Thank you for being part of our happiness.</p>
+ <p>感谢您与我们分享幸福时刻。</p>
+ <p>26 · 02 · 2027 ♥</p>
+</footer>
+
+<audio id="music" loop></audio>
+
+<script>
+function openInvite(){
+ document.getElementById('invitation').style.display='none';
+}
+const weddingDate = new Date('2027-02-26T00:00:00+07:00').getTime();
+function updateCountdown(){
+ let diff = Math.max(0,weddingDate-Date.now());
+ document.getElementById('days').textContent=Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+ document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function toggleMusic(){
+ const music=document.getElementById('music');
+ if(!music.src){
+  alert('Musik akan ditambahkan setelah file lagu diunggah.');
+  return;
+ }
+ if(music.paused){music.play();document.getElementById('musicBtn').textContent='♫ Pause Music';}
+ else{music.pause();document.getElementById('musicBtn').textContent='♫ Play Music';}
+}
+function sendRSVP(e){
+ e.preventDefault();
+ alert('Terima kasih! RSVP belum terhubung. Google Forms akan disambungkan sebelum website dibagikan.');
+}
+const translations={
+ id:{count:'Menghitung Hari Menuju Hari Bahagia',event:'Detail Pernikahan',rsvp:'Kami berharap Anda dapat hadir bersama kami.'},
+ en:{count:'Counting Down to Our Special Day',event:'Wedding Details',rsvp:'We would be delighted to celebrate with you.'},
+ zh:{count:'距离我们的幸福日子',event:'婚礼详情',rsvp:'诚挚邀请您与我们一起分享幸福。'}
+};
+function changeLanguage(){
+ const t=translations[document.getElementById('language').value];
+ document.getElementById('countTitle').textContent=t.count;
+ document.getElementById('eventTitle').textContent=t.event;
+ document.getElementById('rsvpText').textContent=t.rsvp;
+}
+</script>
+</body>
+</html>
