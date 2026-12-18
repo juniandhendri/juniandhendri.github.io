@@ -1,2 +1,2 @@
-# junihuang00.github.io
+# juniandhendri.github.io
 Hendri &amp; Junita Wedding Invitation
