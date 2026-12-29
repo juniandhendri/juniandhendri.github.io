@@ -251,11 +251,25 @@ updateCountdown();
 setInterval(updateCountdown,1000);
 
 function toggleMusic(){
- const music=document.getElementById('music');
- if(!music.src){
-  alert('Musik akan ditambahkan setelah file lagu diunggah.');
+ const music = document.getElementById('music');
+ const btn = document.getElementById('musicBtn');
+
+ if(!music){
+  alert('Elemen musik tidak ditemukan.');
   return;
  }
+
+ if(music.paused){
+  music.play().then(() => {
+   btn.textContent = '♫ Pause Music';
+  }).catch(error => {
+   alert('Musik gagal diputar. Periksa file wedding.mp3.');
+  });
+ } else {
+  music.pause();
+  btn.textContent = '♫ Play Music';
+ }
+}
  if(music.paused){music.play();document.getElementById('musicBtn').textContent='♫ Pause Music';}
  else{music.pause();document.getElementById('musicBtn').textContent='♫ Play Music';}
 }
