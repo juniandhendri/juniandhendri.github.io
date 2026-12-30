@@ -266,78 +266,7 @@ function rsvpFinished() {
   <p id="rsvpStatus"></p>
  </div>
 </section>
-
-
-
-<section>
- <div class="eyebrow">THREE LANGUAGES</div>
- <h2>Choose Your Language</h2>
- <select id="language" onchange="changeLanguage()">
-  <option value="id">Bahasa Indonesia</option>
-  <option value="en">English</option>
-  <option value="zh">中文 Mandarin</option>
- </select>
-</section>
-
-<footer>
- <h2>Hendri & Junita</h2>
- <p>Thank you for being part of our happiness.</p>
- <p>感谢您与我们分享幸福时刻。</p>
- <p>26 · 02 · 2027 ♥</p>
-</footer>
-
-<audio id="music" loop></audio>
-
-<script>
-function openInvite(){
- document.getElementById('invitation').style.display='none';
-}
-const weddingDate = new Date('2027-02-26T00:00:00+07:00').getTime();
-function updateCountdown(){
- let diff = Math.max(0,weddingDate-Date.now());
- document.getElementById('days').textContent=Math.floor(diff/86400000);
- document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
- document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
- document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
-
-function toggleMusic(){
- const music = document.getElementById('music');
- const btn = document.getElementById('musicBtn');
-
- if(!music){
-  alert('Elemen musik tidak ditemukan.');
-  return;
- }
-
- if(music.paused){
-  music.play().then(() => {
-   btn.textContent = '♫ Pause Music';
-  }).catch(error => {
-   alert('Musik gagal diputar. Periksa file wedding.mp3.');
-  });
- } else {
-  music.pause();
-  btn.textContent = '♫ Play Music';
- }
-}
- 
-const translations={
- id:{count:'Menghitung Hari Menuju Hari Bahagia',event:'Detail Pernikahan',rsvp:'Kami berharap Anda dapat hadir bersama kami.'},
- en:{count:'Counting Down to Our Special Day',event:'Wedding Details',rsvp:'We would be delighted to celebrate with you.'},
- zh:{count:'距离我们的幸福日子',event:'婚礼详情',rsvp:'诚挚邀请您与我们一起分享幸福。'}
-};
-function changeLanguage(){
- const t=translations[document.getElementById('language').value];
- document.getElementById('countTitle').textContent=t.count;
- document.getElementById('eventTitle').textContent=t.event;
- document.getElementById('rsvpText').textContent=t.rsvp;
-}
-</script>
-  
-<section id="wedding-wishes">
+  <section id="wedding-wishes">
   <div class="eyebrow">FROM OUR BELOVED GUESTS</div>
   <h2>Wedding Wishes</h2>
   <p class="wishes-intro">
@@ -434,6 +363,77 @@ function loadWeddingWishes() {
 
 loadWeddingWishes();
 </script>
+
+
+
+<section>
+ <div class="eyebrow">THREE LANGUAGES</div>
+ <h2>Choose Your Language</h2>
+ <select id="language" onchange="changeLanguage()">
+  <option value="id">Bahasa Indonesia</option>
+  <option value="en">English</option>
+  <option value="zh">中文 Mandarin</option>
+ </select>
+</section>
+
+<footer>
+ <h2>Hendri & Junita</h2>
+ <p>Thank you for being part of our happiness.</p>
+ <p>感谢您与我们分享幸福时刻。</p>
+ <p>26 · 02 · 2027 ♥</p>
+</footer>
+
+<audio id="music" loop></audio>
+
+<script>
+function openInvite(){
+ document.getElementById('invitation').style.display='none';
+}
+const weddingDate = new Date('2027-02-26T00:00:00+07:00').getTime();
+function updateCountdown(){
+ let diff = Math.max(0,weddingDate-Date.now());
+ document.getElementById('days').textContent=Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+ document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function toggleMusic(){
+ const music = document.getElementById('music');
+ const btn = document.getElementById('musicBtn');
+
+ if(!music){
+  alert('Elemen musik tidak ditemukan.');
+  return;
+ }
+
+ if(music.paused){
+  music.play().then(() => {
+   btn.textContent = '♫ Pause Music';
+  }).catch(error => {
+   alert('Musik gagal diputar. Periksa file wedding.mp3.');
+  });
+ } else {
+  music.pause();
+  btn.textContent = '♫ Play Music';
+ }
+}
+ 
+const translations={
+ id:{count:'Menghitung Hari Menuju Hari Bahagia',event:'Detail Pernikahan',rsvp:'Kami berharap Anda dapat hadir bersama kami.'},
+ en:{count:'Counting Down to Our Special Day',event:'Wedding Details',rsvp:'We would be delighted to celebrate with you.'},
+ zh:{count:'距离我们的幸福日子',event:'婚礼详情',rsvp:'诚挚邀请您与我们一起分享幸福。'}
+};
+function changeLanguage(){
+ const t=translations[document.getElementById('language').value];
+ document.getElementById('countTitle').textContent=t.count;
+ document.getElementById('eventTitle').textContent=t.event;
+ document.getElementById('rsvpText').textContent=t.rsvp;
+}
+</script>
+  
 
 </body>
 </html>
