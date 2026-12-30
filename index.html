@@ -199,29 +199,36 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
 
 
 
+
+<script>
+var rsvpSubmitted = false;
+
+function rsvpFinished() {
+ if (rsvpSubmitted) {
+  document.getElementById('rsvpStatus').textContent =
+   'Thank you! Your RSVP has been received. ❤️';
+  rsvpSubmitted = false;
+ }
+}
+</script>
+
 <section id="rsvp">
  <div class="eyebrow">KINDLY RESPOND</div>
  <h2>RSVP</h2>
  <div class="card">
   <p>We would be delighted to know if you can join us.</p>
 
-  <form action="https://script.google.com/macros/s/AKfycbyywnlXAQPiEaPVB-Icg4ru1Y8XGpJ8a5yFHzh2WQ2u6xCe63QH46Db0PmvYdB0eNVf/exec"
-        method="POST"
-        target="rsvpFrame"
-        onsubmit="document.getElementById('rsvpStatus').textContent='Sending your RSVP...';">
+  <form
+   action="https://script.google.com/macros/s/AKfycbyywnlXAQPiEaPVB-Icg4ru1Y8XGpJ8a5yFHzh2WQ2u6xCe63QH46Db0PmvYdB0eNVf/exec"
+   method="POST"
+   target="rsvpFrame"
+   onsubmit="rsvpSubmitted=true; document.getElementById('rsvpStatus').textContent='Sending your RSVP...';">
 
-   <input type="text" name="name"
-          placeholder="Your name / Nama Anda" required>
-
-   <select name="guestCount" required>
-    <option value="">Number of Guests / Jumlah Tamu</option>
-    <option value="0">0</option>
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    <option value="5">5</option>
-   </select>
+   <input
+    type="text"
+    name="name"
+    placeholder="Your name / Nama Anda"
+    required>
 
    <select name="attendance" required>
     <option value="">Attendance Confirmation</option>
@@ -233,16 +240,33 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
     </option>
    </select>
 
-   <textarea name="message"
-             placeholder="Your wishes / Ucapan dan doa"></textarea>
+   <select name="guestCount" required>
+    <option value="">Number of Guests / Jumlah Tamu</option>
+    <option value="0">0</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+   </select>
+
+   <textarea
+    name="message"
+    placeholder="Your wishes / Ucapan dan doa"></textarea>
 
    <button type="submit">SEND RSVP</button>
   </form>
 
-  <iframe name="rsvpFrame" style="display:none;"></iframe>
+  <iframe
+   name="rsvpFrame"
+   onload="rsvpFinished()"
+   style="display:none;">
+  </iframe>
+
   <p id="rsvpStatus"></p>
  </div>
 </section>
+
 
 
 <section>
