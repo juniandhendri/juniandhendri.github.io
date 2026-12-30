@@ -90,6 +90,11 @@ footer{padding:45px 15px;background:#f2e2df;color:#98766c}
   <p>Dengan penuh cinta, kami mengundang Anda.</p>
   <p><i>With love, we invite you to celebrate our day.</i></p>
   <p>Dengan爱与祝福，诚邀您参加我们的婚礼。</p>
+
+  <p class="guest-name">
+   Kepada Yth. <span id="guestName">Tamu Undangan</span>
+  </p>
+
   <button onclick="openInvite()">Buka Undangan ♥</button>
  </div>
 </div>
@@ -386,6 +391,11 @@ loadWeddingWishes();
 <audio id="music" loop></audio>
 
 <script>
+  const guestName = new URLSearchParams(window.location.search).get('to');
+
+if (guestName) {
+ document.getElementById('guestName').textContent = guestName;
+}
 function openInvite(){
  document.getElementById('invitation').style.display='none';
 }
