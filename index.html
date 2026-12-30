@@ -336,5 +336,104 @@ function changeLanguage(){
  document.getElementById('rsvpText').textContent=t.rsvp;
 }
 </script>
+  
+<section id="wedding-wishes">
+  <div class="eyebrow">FROM OUR BELOVED GUESTS</div>
+  <h2>Wedding Wishes</h2>
+  <p class="wishes-intro">
+    A little love and warm wishes from our favourite people.
+  </p>
+
+  <div id="wishesList">
+    <p>Loading wishes...</p>
+  </div>
+</section>
+
+<style>
+#wedding-wishes {
+  padding: 55px 20px;
+  text-align: center;
+}
+
+#wedding-wishes h2 {
+  margin-bottom: 10px;
+}
+
+.wishes-intro {
+  margin-bottom: 28px;
+}
+
+#wishesList {
+  max-width: 600px;
+  margin: auto;
+}
+
+.wish-card {
+  background: #fffaf8;
+  border: 1px solid #ead8d0;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.wish-name {
+  color: #a77d72;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.wish-message {
+  color: #66534f;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<script>
+const wishesURL = 'https://script.google.com/macros/s/AKfycbyywnlXAQPiEaPVB-Icg4ru1Y8XGpJ8a5yFHzh2WQ2u6xCe63QH46Db0PmvYdB0eNVf/exec';
+
+function loadWeddingWishes() {
+  const callbackName = 'showWeddingWishes';
+
+  window[callbackName] = function(data) {
+    const list = document.getElementById('wishesList');
+    list.innerHTML = '';
+
+    if (!data || data.length === 0) {
+      list.textContent = 'Be the first to leave us a wish. ♡';
+      return;
+    }
+
+    data.slice().reverse().forEach(function(wish) {
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+
+      const name = document.createElement('div');
+      name.className = 'wish-name';
+      name.textContent = wish.name;
+
+      const message = document.createElement('div');
+      message.className = 'wish-message';
+      message.textContent = wish.message;
+
+      card.appendChild(name);
+      card.appendChild(message);
+      list.appendChild(card);
+    });
+  };
+
+  const script = document.createElement('script');
+  script.src = wishesURL + '?callback=' + callbackName;
+  script.onerror = function() {
+    document.getElementById('wishesList').textContent =
+      'Wishes could not be loaded. Please try again later.';
+  };
+  document.body.appendChild(script);
+}
+
+loadWeddingWishes();
+</script>
+
 </body>
 </html>
