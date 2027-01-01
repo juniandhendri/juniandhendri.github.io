@@ -269,9 +269,111 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
 }
 </style>
 
+<section id="wedding-gift">
+  <div class="eyebrow">A LITTLE SOMETHING</div>
+  <h2>Wedding Gift</h2>
+  <p class="gift-intro">A little love from us to you. ♡</p>
 
+  <button class="gift-trigger" onclick="openGift()">
+    <img src="Gift.png" alt="Wedding Gift">
+  </button>
 
+  <p class="gift-tap">TAP TO OPEN ♡</p>
+</section>
+<style>
+#wedding-gift {
+  padding: 45px 20px;
+  text-align: center;
+}
 
+.gift-intro {
+  color: #a77d72;
+  margin-bottom: 10px;
+}
+
+.gift-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  max-width: 330px;
+}
+
+.gift-trigger img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gift-trigger:active img {
+  transform: scale(0.95);
+}
+
+.gift-tap {
+  color: #b89572;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+</style>
+  <style>
+#giftPage {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #fff8f6;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px;
+}
+
+.gift-page-content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: #fffdfb;
+  border: 1px solid #ead8d0;
+  border-radius: 22px;
+  padding: 35px 22px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(167,125,114,0.15);
+}
+
+.gift-close {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  background: none;
+  border: none;
+  color: #a77d72;
+  font-size: 30px;
+  cursor: pointer;
+}
+</style>
+<div id="giftPage">
+  <div class="gift-page-content">
+    <button class="gift-close" onclick="closeGift()">×</button>
+
+    <div class="eyebrow">WITH LOVE</div>
+    <h2>Wedding Gift</h2>
+
+    <p>
+      Your presence is the greatest gift of all.
+      But if you wish to bless us with a gift,
+      we would be truly grateful. ♡
+    </p>
+
+    <h3>Hendri & Junita</h3>
+
+    <p>Bank Account 01</p>
+    <p>Bank Account 02</p>
+
+    <h3>Send us your love ♡</h3>
+    <p>QRIS will be available here.</p>
+  </div>
+</div>
 
 <script>
 var rsvpSubmitted = false;
@@ -483,6 +585,14 @@ if (guestName) {
 }
 function openInvite(){
  document.getElementById('invitation').style.display='none';
+}
+
+function openGift(){
+ document.getElementById('giftPage').style.display='flex';
+}
+
+function closeGift(){
+ document.getElementById('giftPage').style.display='none';
 }
 const weddingDate = new Date('2027-02-26T00:00:00+07:00').getTime();
 function updateCountdown(){
