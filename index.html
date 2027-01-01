@@ -213,7 +213,8 @@ function rsvpFinished() {
  if (rsvpSubmitted) {
   document.getElementById('rsvpStatus').textContent =
    'Thank you! Your RSVP has been received. ❤️';
-  rsvpSubmitted = false;
+ loadWeddingWishes();
+   rsvpSubmitted = false;
  }
 }
 </script>
@@ -345,16 +346,21 @@ function loadWeddingWishes() {
       card.className = 'wish-card';
 
       const name = document.createElement('div');
-      name.className = 'wish-name';
-      name.textContent = wish.name;
+name.className = 'wish-name';
+name.textContent = wish.name;
 
-      const message = document.createElement('div');
-      message.className = 'wish-message';
-      message.textContent = wish.message;
+const attendance = document.createElement('div');
+attendance.className = 'wish-attendance';
+attendance.textContent = wish.attendance;
 
-      card.appendChild(name);
-      card.appendChild(message);
-      list.appendChild(card);
+const message = document.createElement('div');
+message.className = 'wish-message';
+message.textContent = wish.message;
+
+card.appendChild(name);
+card.appendChild(attendance);
+card.appendChild(message);
+list.appendChild(card);
     });
   };
 
