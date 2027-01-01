@@ -202,6 +202,73 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
  <p id="story">Every love story is beautiful, but ours is our favourite. We look forward to beginning our next chapter together.</p>
  <p>♥ Hendri & Junita ♥</p>
 </section>
+<section id="our-gallery">
+  <div class="eyebrow">OUR SWEET MOMENTS</div>
+  <h2>Our Gallery</h2>
+  <div class="line"></div>
+  <p class="gallery-intro">
+    Little moments, beautiful memories, and a love to remember. ♡
+  </p>
+
+  <div class="gallery-grid">
+    <a href="Hj1.PNG" target="_blank">
+      <img src="Hj1.PNG" alt="Our memory 1">
+    </a>
+    <a href="Hj2.JPG" target="_blank">
+      <img src="Hj2.JPG" alt="Our memory 2">
+    </a>
+    <a href="Hj3.PNG" target="_blank">
+      <img src="Hj3.PNG" alt="Our memory 3">
+    </a>
+    <a href="Hj4.JPG" target="_blank">
+      <img src="Hj4.JPG" alt="Our memory 4">
+    </a>
+    <a href="Hendri.jpg" target="_blank">
+      <img src="Hendri.jpg" alt="Hendri">
+    </a>
+    <a href="Junita.JPG" target="_blank">
+      <img src="Junita.JPG" alt="Junita">
+    </a>
+  </div>
+</section>
+  
+<style>
+#our-gallery {
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.gallery-intro {
+  margin-bottom: 28px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.gallery-grid a {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.gallery-grid a:active img {
+  transform: scale(1.03);
+}
+</style>
+
 
 
 
