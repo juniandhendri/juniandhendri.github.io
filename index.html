@@ -275,7 +275,7 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
   <p class="gift-intro">A little love from us to you. ♡</p>
 
   <button class="gift-trigger" onclick="openGift()">
-    <img src="Gift.png" alt="Wedding Gift">
+    <img src="Gift.PNG" alt="Wedding Gift">
   </button>
 
   <p class="gift-tap">TAP TO OPEN ♡</p>
@@ -351,6 +351,44 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
   font-size: 30px;
   cursor: pointer;
 }
+    .bank-card {
+  background: #fffaf8;
+  border: 1px solid #ead8d0;
+  border-radius: 16px;
+  padding: 22px 18px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.bank-card h3 {
+  color: #a77d72;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.bank-card p {
+  color: #92766e;
+  font-size: 13px;
+}
+
+.account-number {
+  color: #80645c;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 15px 0;
+}
+
+.bank-card button {
+  background: #b89572;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 24px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
 </style>
 <div id="giftPage">
   <div class="gift-page-content">
@@ -365,13 +403,27 @@ style="width: min(100%, 240px); aspect-ratio: 3 / 4; object-fit: cover; border-r
       we would be truly grateful. ♡
     </p>
 
-    <h3>Hendri & Junita</h3>
+    <div class="bank-card">
+      <h3>HENDRI</h3>
+      <p>BANK CENTRAL ASIA (BCA)</p>
+      <div class="account-number">0000000</div>
+      <p>Account Name: Hendri</p>
+      <button onclick="copyAccount('0000000')">
+        Copy Account Number
+      </button>
+    </div>
 
-    <p>Bank Account 01</p>
-    <p>Bank Account 02</p>
+    <div class="bank-card">
+      <h3>JUNITA</h3>
+      <p>BANK CENTRAL ASIA (BCA)</p>
+      <div class="account-number">0613419966</div>
+      <p>Account Name: Junita</p>
+      <button onclick="copyAccount('0613419966')">
+        Copy Account Number
+      </button>
+    </div>
 
-    <h3>Send us your love ♡</h3>
-    <p>QRIS will be available here.</p>
+    <p>Thank you for your love and blessings. ♡</p>
   </div>
 </div>
 
@@ -593,6 +645,13 @@ function openGift(){
 
 function closeGift(){
  document.getElementById('giftPage').style.display='none';
+}
+  function copyAccount(number){
+  navigator.clipboard.writeText(number).then(function(){
+    alert('Account number copied! ❤️');
+  }).catch(function(){
+    alert('Unable to copy. Please try again.');
+  });
 }
 const weddingDate = new Date('2027-02-26T00:00:00+07:00').getTime();
 function updateCountdown(){
