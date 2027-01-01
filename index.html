@@ -628,6 +628,14 @@ if (guestName) {
 }
 function openInvite(){
  document.getElementById('invitation').style.display='none';
+
+ const music = document.getElementById('music');
+
+ if (music) {
+   music.play().catch(function(error) {
+     console.log('Music playback was blocked:', error);
+   });
+ }
 }
 
 function openGift(){
