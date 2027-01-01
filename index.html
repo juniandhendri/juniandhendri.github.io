@@ -318,6 +318,14 @@ function rsvpFinished() {
   font-weight: bold;
   margin-bottom: 9px;
 }
+  .wish-attendance {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: normal;
+  color: #b89572;
+  letter-spacing: 1px;
+  margin-left: 8px;
+}
 
 .wish-message {
   color: #66534f;
@@ -349,16 +357,19 @@ function loadWeddingWishes() {
 name.className = 'wish-name';
 name.textContent = wish.name;
 
-const attendance = document.createElement('div');
+const attendance = document.createElement('span');
 attendance.className = 'wish-attendance';
-attendance.textContent = wish.attendance;
+attendance.textContent = wish.attendance
+  ? ' · ' + wish.attendance.toUpperCase() + ' ♥'
+  : '';
+
+name.appendChild(attendance);
 
 const message = document.createElement('div');
 message.className = 'wish-message';
 message.textContent = wish.message;
 
 card.appendChild(name);
-card.appendChild(attendance);
 card.appendChild(message);
 list.appendChild(card);
     });
